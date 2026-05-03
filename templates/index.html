@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-Pox Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Animated background graphics -->
+    <div class="bg" aria-hidden="true">
+        <div class="bg-gradient"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2c2.4 0 4.7.7 6.6 2.1 1.9 1.4 3.2 3.4 3.7 5.7.5 2.3.1 4.8-1.1 6.8-1.2 2-3.2 3.5-5.5 4.1-2.3.6-4.8.4-7-.6-2.2-1-3.9-2.9-4.7-5.1-.8-2.2-.6-4.7.4-6.8C5.5 4 8.6 2 12 2Z" fill="currentColor" opacity=".12"/>
+                            <path d="M9.5 12h5M12 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>M-Pox Detection System</h1>
+                        <p>Upload an image or capture using your camera to detect Monkeypox (M-Pox) infection</p>
+                    </div>
+                </div>
+                <div class="badge" aria-label="AI-assisted screening">
+                    <span class="badge-dot" aria-hidden="true"></span>
+                    AI screening
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <div class="card upload-section">
+                <h2>📤 Upload Image</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p class="upload-text">Drag & drop your image here</p>
+                    <p class="upload-text">or</p>
+                    <button type="button" class="upload-btn">Browse Files</button>
+                    <input type="file" id="fileInput" class="file-input" accept="image/*">
+                </div>
+            </div>
+
+            <!-- Camera Section -->
+            <div class="card camera-section">
+                <h2>📷 Camera Capture</h2>
+                <video id="videoPreview" class="camera-preview" autoplay playsinline></video>
+                <canvas id="canvasCapture" style="display: none;"></canvas>
+                <div class="camera-controls">
+                    <button id="startCameraBtn" class="btn btn-primary">Start Camera</button>
+                    <button id="captureBtn" class="btn btn-success" disabled>Capture Photo</button>
+                    <button id="stopCameraBtn" class="btn btn-secondary" disabled>Stop Camera</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Image Preview Section -->
+        <div class="preview-section">
+            <div class="card">
+                <h2>Preview</h2>
+                <img id="imagePreview" class="image-preview" alt="Preview">
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p class="loading-text">Analyzing image...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage"></div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="result-card">
+                <div class="result-header">
+                    <h2 class="result-title" id="resultTitle">Result</h2>
+                    <p class="confidence-score" id="confidenceScore"></p>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Confidence</span>
+                        <span id="confidencePercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+                    </div>
+                </div>
+
+                <div class="probability-breakdown">
+                    <div class="probability-item" id="mpoxProbability">
+                        <div class="probability-label">Mpox</div>
+                        <div class="probability-value">0%</div>
+                    </div>
+                    <div class="probability-item non-mpox" id="nonMpoxProbability">
+                        <div class="probability-label">Non Mpox</div>
+                        <div class="probability-value">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

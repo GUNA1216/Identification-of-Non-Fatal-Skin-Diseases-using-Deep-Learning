@@ -1,0 +1,7 @@
+Flask==3.0.0
+tensorflow
+keras
+opencv-python
+numpy
+Pillow
+flask-cors
