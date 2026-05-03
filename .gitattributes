@@ -1,1 +1,2 @@
+*.keras filter=lfs diff=lfs merge=lfs -text
 M[[:space:]]Pox[[:space:]]final[[:space:]]code.keras filter=lfs diff=lfs merge=lfs -text
